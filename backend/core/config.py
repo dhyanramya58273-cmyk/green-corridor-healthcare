@@ -95,7 +95,7 @@ def load_settings() -> Settings:
         dedicated_gps_recovery_fixes=int(os.getenv("DEDICATED_GPS_RECOVERY_FIXES", "2")),
         trusted_proxy_ips=[
             ip.strip()
-            for ip in os.getenv("TRUSTED_PROXY_IPS", "127.0.0.1,::1").split(",")
+            for ip in os.getenv("TRUSTED_PROXY_IPS", "").split(",")
             if ip.strip()
         ],
     )
