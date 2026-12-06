@@ -392,7 +392,7 @@ export function renderJunctionsPage(container, state) {
           <div id="camUnavailableBox" style="display:${currentBlobUrl && assignedVideo ? 'none' : 'flex'};flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px 12px;width:100%;">
             ${icon('videoOff', 24)}
             <span style="font-weight:700;color:var(--off-text);">
-              ${assignedVideo ? `Loading demo footage (${escapeHtml(selectedCameraApproach)} approach)...` : `Camera unavailable (${escapeHtml(selectedCameraApproach)} approach)`}
+              ${assignedVideo ? `Loading demo footage (${escapeHtml(selectedCameraApproach)} approach)...` : (!discoveredVideos.length ? 'No camera footage configured' : `No camera footage configured (${escapeHtml(selectedCameraApproach)} approach)`)}
             </span>
             <span style="font-size:11.5px;">
               ${assignedVideo ? 'Recorded demo footage — YOLO + ByteTrack detection starting' : 'Assign a discovered traffic video above to start YOLO detection'}

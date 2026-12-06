@@ -40,10 +40,10 @@ data/*.jsonl
 *.zip
 *.tar.gz
 
-# Traffic Videos (Oversized 4K originals & non-redistributable Getty previews excluded)
-videos/*.mp4
-videos/*.avi
-videos/*.mov
-videos/*.mkv
-videos/*.webm
-!videos/.gitkeep
+# Traffic Video Files (Excluded from Git; keep locally in videos/ for demo)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.m4v

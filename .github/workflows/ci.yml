@@ -61,6 +61,6 @@ jobs:
         run: |
           find frontend -name '*.js' -not -path '*/vendor/*' -print0 | xargs -0 -n1 node --check
 
-      - name: Run core automated pytest suite (mocked auth, no local media required)
+      - name: Run full automated pytest suite (no external videos or Supabase required)
         run: |
-          python -m pytest tests/ -v -k "not test_real_yolo_detection_tracking_and_shared_multi_junction and not test_video_discovery_and_rbac"
+          python -m pytest tests/ -v
