@@ -768,6 +768,37 @@ class CameraVisionService:
         with self._lock:
             return sum(1 for w in self._workers.values() if w._thread and w._thread.is_alive())
 
+    def get_health_summary(self) -> Dict[str, Any]:
+        """Lightweight camera status summary for /health without starting workers or inference."""
+        videos = self.discover_videos()
+        with self._lock:
+            workers = list(self._workers.values())
+            statuses = [w._status for w in workers]
+            alive_count = sum(1 for w in workers if w._thread and w._thread.is_alive())
+
+        total_w = len(workers)
+        if not videos and total_w == 0:
+            cam_status = "no_footage_configured"
+        elif total_w == 0:
+            cam_status = "idle"
+        elif all(s == "ERROR" for s in statuses):
+            cam_status = "unavailable"
+        elif any(s == "ERROR" for s in statuses):
+            cam_status = "degraded"
+        elif any(s == "RUNNING" for s in statuses):
+            cam_status = "active"
+        elif any(s == "STARTING" for s in statuses):
+            cam_status = "starting"
+        else:
+            cam_status = "idle"
+
+        return {
+            "status": cam_status,
+            "discovered_videos": len(videos),
+            "active_workers": alive_count,
+            "total_workers": total_w,
+        }
+
     def shutdown(self) -> None:
         with self._lock:
             workers = list(self._workers.values())

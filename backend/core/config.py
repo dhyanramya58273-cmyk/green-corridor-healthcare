@@ -35,6 +35,7 @@ class Settings:
     dedicated_gps_stale_sec: float
     smartphone_gps_stale_sec: float
     dedicated_gps_recovery_fixes: int
+    trusted_proxy_ips: List[str]
 
     @property
     def supabase_configured(self) -> bool:
@@ -92,6 +93,11 @@ def load_settings() -> Settings:
         dedicated_gps_stale_sec=float(os.getenv("DEDICATED_GPS_STALE_SEC", "20")),
         smartphone_gps_stale_sec=float(os.getenv("SMARTPHONE_GPS_STALE_SEC", "45")),
         dedicated_gps_recovery_fixes=int(os.getenv("DEDICATED_GPS_RECOVERY_FIXES", "2")),
+        trusted_proxy_ips=[
+            ip.strip()
+            for ip in os.getenv("TRUSTED_PROXY_IPS", "127.0.0.1,::1").split(",")
+            if ip.strip()
+        ],
     )
 
 

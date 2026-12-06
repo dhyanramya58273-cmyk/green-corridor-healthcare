@@ -11,7 +11,7 @@
 
 ## Model Architectures Compared
 1. **Model A — Mathematical Baseline:** Analytical Indo-HCM headway & spillback formula (`mathematical_baseline_predict`).
-2. **Model B — LightGBM Regression (Selected Point Estimator):** CPU-trained GBDT (`num_leaves=23`, `max_depth=6`, early stopping on Validation set; training duration `1.715s`).
+2. **Model B — LightGBM Regression (Selected Point Estimator):** CPU-trained GBDT (`num_leaves=23`, `max_depth=6`, early stopping on Validation set; training duration `1.074s`).
 3. **Model C — Quantile LightGBM (`q10`, `q50`, `q90`):** Estimates `[q10, q90]` prediction uncertainty bounds.
 
 ## Independent Test Set Performance (`107` SUMO-Simulated Rows, 6 Held-Out Runs)

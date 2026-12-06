@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 import logging
 import time
 from collections import defaultdict, deque
@@ -157,8 +158,36 @@ async def require_hospital_staff(user: AuthUserOut = Depends(get_current_user)) 
     return user
 
 
+def _valid_ip(raw: str) -> Optional[str]:
+    cand = raw.strip()
+    if not cand:
+        return None
+    try:
+        ipaddress.ip_address(cand)
+        return cand
+    except ValueError:
+        return None
+
+
 def get_client_ip(request: Request) -> str:
-    fwd = request.headers.get("x-forwarded-for")
-    if fwd:
-        return fwd.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
+    """
+    Resolve client IP safely for rate limiting.
+    Forwarding headers (CF-Connecting-IP / X-Forwarded-For) are honored ONLY
+    when the direct TCP peer is an explicitly configured trusted proxy
+    (e.g. local cloudflared tunnel at 127.0.0.1 / ::1).
+    """
+    peer_ip = request.client.host if request.client and request.client.host else "unknown"
+    if peer_ip in settings.trusted_proxy_ips:
+        cf_ip = _valid_ip(request.headers.get("cf-connecting-ip", ""))
+        if cf_ip:
+            return cf_ip
+        fwd = request.headers.get("x-forwarded-for", "")
+        if fwd:
+            for part in fwd.split(","):
+                parsed = _valid_ip(part)
+                if parsed and parsed not in settings.trusted_proxy_ips:
+                    return parsed
+            first = _valid_ip(fwd.split(",")[0])
+            if first:
+                return first
+    return peer_ip

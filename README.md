@@ -147,6 +147,7 @@ Developers must supply their **own** Supabase project URL, keys, and device HMAC
 - `SUPABASE_SERVICE_ROLE_KEY`: Server-side only (optional admin operations; never exposed to browser)
 - `DATABASE_URL`: PostgreSQL connection string (optional)
 - `ALLOWED_ORIGINS`: Comma-separated allowed origins (e.g., `http://127.0.0.1:8000`)
+- `TRUSTED_PROXY_IPS`: Comma-separated trusted proxy IPs for forwarding headers (default `127.0.0.1,::1`)
 - `GPS_DEVICE_SECRETS`: JSON map of device IDs to HMAC secrets (e.g., `{"GPS-001":"<secret>"}`)
 
 ---
@@ -207,7 +208,7 @@ Model: `lgbm-queue-blr-v1.0.0` (see [MODEL_CARD.md](MODEL_CARD.md) and [DATASET_
 
 | Model | Test MAE (s) | Test RMSE (s) | Test R² |
 | --- | ---: | ---: | ---: |
-| Mathematical Baseline | `4.197` | `6.652` | `0.1173` |
+| Mathematical Baseline | `3.056` | `4.768` | `0.5464` |
 | **LightGBM (`lgbm-queue-blr-v1.0.0`)** | **`2.070`** | **`3.751`** | **`0.7193`** |
 
 - Validation-calibrated conformal `[q10, q90]` coverage on held-out test set: **`87.85%`** (mean interval width `5.753 s`).

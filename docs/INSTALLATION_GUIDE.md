@@ -52,6 +52,7 @@ Required keys in `.env`:
 - `DATABASE_URL`
 - `GPS_DEVICE_SECRETS` (JSON map, e.g. `{"GPS-001":"<secret>","GPS-002":"<secret>"}`)
 - `ALLOWED_ORIGINS` (include your local URL and any Cloudflare HTTPS origin)
+- `TRUSTED_PROXY_IPS` (default `127.0.0.1,::1` for local Cloudflare Tunnel / reverse proxy)
 
 ---
 
@@ -59,6 +60,8 @@ Required keys in `.env`:
 ```powershell
 python run_server.py
 ```
+> **Single-Worker Note:** `run_server.py` enforces `workers=1` and `proxy_headers=False` so `InMemoryRateLimiter`, camera worker threads, and WebSocket room state stay consistent per process.
+
 Local URLs:
 - Officer Dashboard: `http://127.0.0.1:8000/`
 - Driver PWA: `http://127.0.0.1:8000/driver`
@@ -66,7 +69,16 @@ Local URLs:
 
 ---
 
-## 6. Expose via Cloudflare Tunnel (HTTPS / WSS for Mobile Testing)
+## 6. Optional Docker Deployment (CPU, No GPU Required)
+```bash
+docker build -t green-corridor-healthcare .
+docker run -d -p 8000:8000 --env-file .env -v "$(pwd)/videos:/app/videos" green-corridor-healthcare
+```
+Do not bake `.env` or Supabase credentials into Docker image layers.
+
+---
+
+## 7. Expose via Cloudflare Tunnel (HTTPS / WSS for Mobile Testing)
 In a second PowerShell window:
 ```powershell
 cloudflared tunnel --url http://127.0.0.1:8000

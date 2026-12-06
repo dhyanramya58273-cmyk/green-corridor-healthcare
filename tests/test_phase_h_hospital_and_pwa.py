@@ -319,6 +319,12 @@ def test_hospital_staff_auth_mapping_and_provisioning_errors(client: TestClient,
                     return resp
             return FakeResp(404, {})
 
+    from dataclasses import replace as dc_replace
+    monkeypatch.setattr(
+        supa,
+        "settings",
+        dc_replace(supa.settings, supabase_url="https://offline-mock.supabase.co", supabase_anon_key="offline-mock-anon-key"),
+    )
     monkeypatch.setattr(supa, "sign_in_with_password", AsyncMock(return_value={
         "access_token": "real-jwt-shape",
         "refresh_token": "ref-1",

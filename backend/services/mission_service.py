@@ -1,4 +1,16 @@
-"""Authoritative Two-Stage Mission Service with Supabase PostgreSQL Persistence."""
+"""
+Authoritative Two-Stage Mission Service with Supabase PostgreSQL Persistence.
+
+Maintainability Note (Phase M.1):
+This coordinator currently groups four cohesive responsibilities behind
+per-ambulance asyncio locks:
+  1. Mission Lifecycle State Machine (activate, scene arrival, stage-2 transport, complete, cancel)
+  2. Supabase Persistence & Restart Restoration (_persist_*, restore_*)
+  3. Hospital Reception & Handover Coordination (acknowledge, handover, destination change)
+  4. Route Refresh & Fleet Snapshot Assembly (refresh_active_route, get_fleet_snapshot)
+Future post-hackathon refactoring can split these into separate lifecycle,
+persistence, hospital-sync, and audit modules without changing API contracts.
+"""
 
 from __future__ import annotations
 

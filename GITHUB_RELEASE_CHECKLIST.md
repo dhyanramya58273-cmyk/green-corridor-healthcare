@@ -15,7 +15,7 @@
 | **Git History Security** | **PASS** | Fresh repository initialized on `main` (`Initial public release: Green Corridor - Shadow Stack`); zero historical secret leaks. |
 | **File-Size Analysis (< 100 MiB Limit)** | **PASS** | All `videos/*.mp4` (`700.27 MB` total) and `*.zip` archives excluded via `.gitignore`. Largest tracked file is `yolo11n.pt` (`5.35 MB`), well below GitHub's `100 MiB` limit. |
 | **Third-Party Licensing & Copyright** | **PASS (Pending Team License Approval)** | Excluded `gettyimages-*` clips and oversized videos. Created `THIRD_PARTY_NOTICES.md`. Recommended `AGPL-3.0` (due to Ultralytics `yolo11n.pt`) or `MIT` if Ultralytics is decoupled; no `LICENSE` file applied yet pending team sign-off. |
-| **Backend & Integration Tests (`pytest`)** | **PASS** | `python -m pytest tests/ -v`: `57 passed` (`8` LightGBM deprecation warnings) in local environment. Note: uses deterministic test token resolvers for Supabase Auth isolation tests. |
+| **Backend & Integration Tests (`pytest`)** | **PASS** | `python -m pytest tests/ -v`: `61 passed` (`8`–`9` deprecation warnings) both locally and in a clean Python 3.12 venv checkout without `.env` or `.mp4` videos. |
 | **Frontend JS Syntax (`node --check`)** | **PASS** | `25` non-vendor `.js` files checked under `frontend/`, `0` failures. |
 | **GitHub Actions CI (`.github/workflows/ci.yml`)** | **PASS (Static Config Validated)** | Covers secret-file guard, `compileall`, `node --check`, and core `pytest` without requiring `.env` or local `.mp4` videos. Will execute live upon push to GitHub. |
 | **Live Browser E2E (Playwright / Chrome DevTools)** | **NOT VERIFIED** | Playwright is not installed and Chrome remote debugging (`DevToolsActivePort`) was inactive in this environment. |

@@ -129,6 +129,34 @@ def compute_route_progress(
     }
 
 
+def _parse_geojson_coordinates(raw_coords: Any) -> List[List[float]]:
+    """
+    Validate every GeoJSON [lng, lat] or [lng, lat, alt] coordinate independently
+    and convert to internal [lat, lng] format without straight-line fallback.
+    """
+    if not isinstance(raw_coords, list) or len(raw_coords) < 2:
+        raise AppError(502, "INVALID_ROUTE_GEOMETRY", "Road routing returned invalid geometry.")
+
+    parsed: List[List[float]] = []
+    for item in raw_coords:
+        if not isinstance(item, (list, tuple)) or len(item) < 2:
+            raise AppError(502, "INVALID_ROUTE_GEOMETRY", "Road routing returned malformed coordinate.")
+        try:
+            lng = float(item[0])
+            lat = float(item[1])
+        except (TypeError, ValueError) as exc:
+            raise AppError(502, "INVALID_ROUTE_GEOMETRY", "Road routing returned non-numeric coordinate.") from exc
+        if not (math.isfinite(lat) and math.isfinite(lng)):
+            raise AppError(502, "INVALID_ROUTE_GEOMETRY", "Road routing returned non-finite coordinate.")
+        if not (-90.0 <= lat <= 90.0 and -180.0 <= lng <= 180.0):
+            raise AppError(502, "INVALID_ROUTE_GEOMETRY", "Road routing returned out-of-range coordinate.")
+        parsed.append([round(lat, 6), round(lng, 6)])
+
+    if len(parsed) < 2:
+        raise AppError(502, "INVALID_ROUTE_GEOMETRY", "Road routing returned insufficient coordinates.")
+    return parsed
+
+
 async def fetch_osrm_road_route(
     origin_lat: float,
     origin_lng: float,
@@ -182,10 +210,7 @@ async def fetch_osrm_road_route(
 
     route = payload["routes"][0]
     raw_coords = (route.get("geometry") or {}).get("coordinates") or []
-    if len(raw_coords) < 2:
-        raise AppError(502, "INVALID_ROUTE_GEOMETRY", "Road routing returned invalid geometry.")
-
-    coordinates = [[round(float(lat), 6), round(float(lng), 6)] for lng, lat in raw_coords if len(raw_coords[0]) >= 2]
+    coordinates = _parse_geojson_coordinates(raw_coords)
     steps_out: List[RouteStepOut] = []
     for leg in route.get("legs") or []:
         for st in leg.get("steps") or []:
