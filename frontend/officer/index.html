@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Corridor — Traffic Officer Dashboard (Bengaluru)</title>
+  <link rel="icon" type="image/jpeg" href="/shared/assets/green_corridor_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/assets/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/shared/styles/tokens.css?v=3.1.1">
+  <link rel="stylesheet" href="/shared/styles/common.css?v=3.1.1">
+  <link rel="stylesheet" href="/officer/officer.css?v=3.1.1">
+  <script src="/shared/assets/leaflet/leaflet.js"></script>
+</head>
+<body>
+  <!-- Officer Sign-In Overlay (shown when unauthenticated) -->
+  <div id="offAuthGate" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px;background:var(--off-bg);">
+    <div class="off-card" style="width:100%;max-width:390px;padding:26px 22px;">
+      <div style="display:flex;justify-content:center;margin-bottom:14px;">
+        <img src="/shared/assets/green_corridor_logo.jpg" alt="Green Corridor Logo" style="height:54px;width:auto;object-fit:contain;">
+      </div>
+      <h1 style="font-size:19px;font-weight:800;text-align:center;margin-bottom:4px;">Traffic Officer Sign In</h1>
+      <p style="font-size:12.5px;color:var(--off-text-sec);text-align:center;margin-bottom:18px;">
+        Bengaluru Command Centre &bull; Shadow Stack
+      </p>
+      <form id="offLoginForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label for="inpOfficerId" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;">Officer ID</label>
+          <input type="text" id="inpOfficerId" class="off-input" style="width:100%;height:42px;" placeholder="Enter Officer ID" autocomplete="username" required>
+        </div>
+        <div>
+          <label for="inpOfficerPass" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;">Password</label>
+          <input type="password" id="inpOfficerPass" class="off-input" style="width:100%;height:42px;" placeholder="Enter Password" autocomplete="current-password" required>
+        </div>
+        <div id="offLoginErr" style="display:none;color:var(--off-critical);font-size:12.5px;font-weight:600;"></div>
+        <button type="submit" id="btnOfficerSignIn" class="off-btn" style="height:44px;background:var(--off-green);color:#FFFFFF;border-color:var(--off-green);font-weight:700;">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="off-shell" id="offShell" style="display:none;">
+    <!-- Deep Navy Sidebar Navigation -->
+    <aside class="off-sidebar" id="offSidebar" aria-label="Primary Navigation">
+      <div class="off-logo-card">
+        <img src="/shared/assets/green_corridor_logo.jpg" alt="Green Corridor Logo" class="off-logo">
+      </div>
+
+      <nav class="off-nav" id="offNav">
+        <button type="button" class="off-nav-item active" data-page="city-map"></button>
+        <button type="button" class="off-nav-item" data-page="overview"></button>
+        <button type="button" class="off-nav-item" data-page="fleet"></button>
+        <button type="button" class="off-nav-item" data-page="junctions"></button>
+        <button type="button" class="off-nav-item" data-page="hospitals"></button>
+        <button type="button" class="off-nav-item" data-page="analytics"></button>
+        <button type="button" class="off-nav-item" data-page="history"></button>
+        <button type="button" class="off-nav-item" data-page="settings"></button>
+      </nav>
+
+      <div class="off-sidebar-footer" id="offSidebarFooter"></div>
+    </aside>
+
+    <!-- Main Command Workspace -->
+    <div class="off-main">
+      <header class="off-topbar">
+        <div class="off-topbar-left">
+          <button type="button" class="off-menu-btn" id="btnToggleSidebar" aria-label="Toggle navigation"></button>
+          <h1 class="off-page-title" id="offPageTitle">City Map</h1>
+        </div>
+        <div class="off-topbar-right">
+          <span class="off-city-label">Bengaluru</span>
+          <span class="off-topbar-sep" aria-hidden="true"></span>
+          <button type="button" id="btnOpenDriverApp" class="off-btn" style="padding:5px 10px;font-size:12px;font-weight:600;">Open Driver App</button>
+          <button type="button" id="btnOpenHospitalApp" class="off-btn" style="padding:5px 10px;font-size:12px;font-weight:600;">Open Hospital App</button>
+          <span class="off-demo-badge" id="offConnBadge">Connecting</span>
+          <span class="off-signal-pill">Municipal signals: Not connected</span>
+        </div>
+      </header>
+
+      <main class="off-content" id="offContent">
+        <section class="off-page active" id="page-city-map"></section>
+        <section class="off-page" id="page-overview"></section>
+        <section class="off-page" id="page-fleet"></section>
+        <section class="off-page" id="page-junctions"></section>
+        <section class="off-page" id="page-hospitals"></section>
+        <section class="off-page" id="page-analytics"></section>
+        <section class="off-page" id="page-history"></section>
+        <section class="off-page" id="page-settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/officer/officer.js?v=3.1.1"></script>
+</body>
+</html>

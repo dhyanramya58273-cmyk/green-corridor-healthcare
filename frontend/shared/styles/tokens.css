@@ -1,0 +1,50 @@
+/* Design Tokens — Green Corridor (Healthcare) | Shadow Stack */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Traffic Officer Dashboard (Deep Navy Sidebar + Crisp Light Command Workspace) */
+  --off-sidebar-bg: #0B1527;
+  --off-sidebar-hover: #14223B;
+  --off-sidebar-text: #CBD5E1;
+  --off-sidebar-muted: #94A3B8;
+
+  --off-bg: #F4F7FA;
+  --off-panel: #FFFFFF;
+  --off-panel-subtle: #F8FAFC;
+  --off-border: #E2E8F0;
+  --off-border-strong: #CBD5E1;
+
+  --off-green: #00875A;
+  --off-green-dark: #006B43;
+  --off-green-soft: #E6F5ED;
+  --off-green-border: #A7F3D0;
+
+  --off-text: #0F172A;
+  --off-text-sec: #64748B;
+  --off-warning: #D97706;
+  --off-warning-soft: #FFFBEB;
+  --off-warning-border: #FDE68A;
+  --off-critical: #DC2626;
+  --off-critical-soft: #FEF2F2;
+  --off-critical-border: #FECACA;
+  --off-info: #2563EB;
+  --off-info-soft: #EFF6FF;
+  --off-info-border: #BFDBFE;
+
+  /* Ambulance Driver Application (Light Mobile-First) */
+  --drv-bg: #F5F7FA;
+  --drv-card: #FFFFFF;
+  --drv-green: #00875A;
+  --drv-green-dark: #006B43;
+  --drv-green-soft: #E6F5ED;
+  --drv-text: #0F172A;
+  --drv-text-sec: #64748B;
+  --drv-border: #CBD5E1;
+  --drv-critical: #DC2626;
+  --drv-critical-soft: #FEF2F2;
+  --drv-warning: #D97706;
+  --drv-warning-soft: #FFFBEB;
+  --drv-info: #2563EB;
+  --drv-info-soft: #EFF6FF;
+}

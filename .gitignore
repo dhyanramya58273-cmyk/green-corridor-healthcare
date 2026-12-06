@@ -1,0 +1,49 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+hardware/secrets.h
+!hardware/secrets.h.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# Virtual Environments & Caches
+v/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# IDE & OS Files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Runtime Logs, Data & Temporary Files
+*.log
+data/*.jsonl
+*.tmp
+*.bak
+
+# Release Archives
+*.zip
+*.tar.gz
+
+# Traffic Videos (Oversized 4K originals & non-redistributable Getty previews excluded)
+videos/*.mp4
+videos/*.avi
+videos/*.mov
+videos/*.mkv
+videos/*.webm
+!videos/.gitkeep

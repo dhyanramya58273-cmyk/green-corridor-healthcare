@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Corridor — Hospital Emergency Reception (Bengaluru)</title>
+  <link rel="icon" type="image/jpeg" href="/shared/assets/green_corridor_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/styles/tokens.css?v=3.1.1">
+  <link rel="stylesheet" href="/shared/styles/common.css?v=3.1.1">
+  <link rel="stylesheet" href="/hospital/hospital.css?v=1.0.0">
+</head>
+<body>
+  <!-- Hospital Staff Sign-In Gate -->
+  <div id="hospAuthGate" class="hosp-auth-gate">
+    <div class="hosp-card hosp-auth-card">
+      <div class="hosp-logo-wrap">
+        <img src="/shared/assets/green_corridor_logo.jpg" alt="Green Corridor Logo" style="height:54px;width:auto;object-fit:contain;">
+      </div>
+      <h1 class="hosp-auth-title">Hospital Staff Sign In</h1>
+      <p class="hosp-auth-sub">Bengaluru Emergency Reception &bull; Shadow Stack</p>
+      <form id="hospLoginForm" class="hosp-form">
+        <div>
+          <label for="inpHospitalSelect" class="hosp-label">Assigned Hospital</label>
+          <select id="inpHospitalSelect" class="hosp-input" required></select>
+        </div>
+        <div>
+          <label for="inpHospStaffId" class="hosp-label">Staff ID</label>
+          <input type="text" id="inpHospStaffId" class="hosp-input" placeholder="Enter Staff ID" autocomplete="username" required>
+        </div>
+        <div>
+          <label for="inpHospPass" class="hosp-label">Password</label>
+          <input type="password" id="inpHospPass" class="hosp-input" placeholder="Enter Password" autocomplete="current-password" required>
+        </div>
+        <div id="hospLoginErr" class="hosp-err" style="display:none;"></div>
+        <button type="submit" id="btnHospSignIn" class="hosp-btn hosp-btn-primary" style="height:44px;">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Authenticated Hospital Shell -->
+  <div id="hospShell" class="hosp-shell" style="display:none;">
+    <aside class="hosp-sidebar" id="hospSidebar" aria-label="Hospital Navigation">
+      <div class="hosp-sidebar-brand">
+        <img src="/shared/assets/green_corridor_logo.jpg" alt="Green Corridor Logo" style="height:40px;width:auto;object-fit:contain;border-radius:6px;">
+        <div class="hosp-brand-text" id="hospBrandName">Hospital</div>
+      </div>
+      <nav class="hosp-nav" id="hospNav">
+        <button type="button" class="hosp-nav-item active" data-page="overview">Overview</button>
+        <button type="button" class="hosp-nav-item" data-page="incoming">Incoming Ambulances</button>
+        <button type="button" class="hosp-nav-item" data-page="history">Mission History</button>
+        <button type="button" class="hosp-nav-item" data-page="availability">Availability</button>
+        <button type="button" class="hosp-nav-item" data-page="settings">Settings</button>
+      </nav>
+      <div class="hosp-sidebar-footer">Shadow Stack &bull; Bengaluru</div>
+    </aside>
+
+    <div class="hosp-main">
+      <header class="hosp-topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button type="button" class="hosp-menu-btn" id="btnHospMenu" aria-label="Toggle navigation">&#9776;</button>
+          <div>
+            <h1 class="hosp-page-title" id="hospPageTitle">Overview</h1>
+            <div class="hosp-topbar-sub" id="hospHeaderName">—</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="hosp-btn" id="btnHospSoundToggle" style="padding:4px 10px;font-size:12px;border:1px solid var(--hosp-border);background:#fff;color:var(--hosp-text);">Sound: On</button>
+          <span class="hosp-badge neutral" id="hospWsBadge">Connecting</span>
+        </div>
+      </header>
+
+      <main class="hosp-content" id="hospContent">
+        <section class="hosp-page active" id="hosp-page-overview"></section>
+        <section class="hosp-page" id="hosp-page-incoming"></section>
+        <section class="hosp-page" id="hosp-page-history"></section>
+        <section class="hosp-page" id="hosp-page-availability"></section>
+        <section class="hosp-page" id="hosp-page-settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/hospital/hospital.js?v=1.0.0"></script>
+</body>
+</html>

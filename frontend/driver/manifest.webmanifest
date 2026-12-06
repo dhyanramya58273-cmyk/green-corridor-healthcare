@@ -1,0 +1,19 @@
+{
+  "name": "Green Corridor — Ambulance Driver",
+  "short_name": "GC Driver",
+  "description": "Bengaluru Emergency Ambulance Navigation & Two-Stage Mission Coordination",
+  "start_url": "/driver",
+  "scope": "/driver",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F7FA",
+  "theme_color": "#00875A",
+  "icons": [
+    {
+      "src": "/shared/assets/green_corridor_logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

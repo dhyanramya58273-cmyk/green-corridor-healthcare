@@ -1,0 +1,572 @@
+/* Ambulance Driver Application Styles — Clean Mobile-First UI */
+
+html, body {
+  background-color: var(--drv-bg);
+  color: var(--drv-text);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.drv-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  display: flex;
+  flex-direction: column;
+  background: var(--drv-card);
+  border-left: 1px solid #E2E8F0;
+  border-right: 1px solid #E2E8F0;
+}
+
+/* Header */
+.drv-header {
+  background: var(--drv-card);
+  border-bottom: 1px solid #E2E8F0;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.drv-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.drv-hdr-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.drv-brand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.drv-veh-reg {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--drv-text);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.drv-hdr-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.drv-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.drv-chip.ok { background: var(--drv-green-soft); color: var(--drv-green-dark); border-color: #A7F3D0; }
+.drv-chip.warn { background: var(--drv-warning-soft); color: #B45309; border-color: #FDE68A; }
+.drv-chip.err { background: var(--drv-critical-soft); color: var(--drv-critical); border-color: #FECACA; }
+
+.drv-icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background: var(--drv-card);
+  color: var(--drv-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.drv-icon-btn:hover { background: var(--drv-bg); }
+
+/* Screens */
+.drv-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--drv-card);
+}
+
+.drv-screen {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+  gap: 14px;
+}
+
+.drv-screen.active { display: flex; }
+
+.drv-section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--drv-text);
+  letter-spacing: -0.01em;
+}
+
+.drv-sub-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--drv-text);
+  margin-bottom: 8px;
+}
+
+/* Cards */
+.drv-card {
+  background: var(--drv-card);
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.drv-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--drv-text);
+  margin-bottom: 8px;
+}
+
+/* Login */
+.drv-login-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 4px;
+}
+
+.drv-login-logo {
+  height: 60px;
+  width: auto;
+  display: block;
+  margin: 0 auto 14px;
+  object-fit: contain;
+}
+
+.drv-field { margin-bottom: 12px; }
+.drv-label { display: block; font-size: 13px; font-weight: 600; color: var(--drv-text); margin-bottom: 6px; }
+.drv-input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--drv-border);
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 14.5px;
+  color: var(--drv-text);
+  background: var(--drv-card);
+}
+
+.drv-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.drv-search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--drv-text-sec);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.drv-search-input {
+  padding-left: 36px;
+  height: 44px;
+}
+
+.drv-pw-wrap { position: relative; display: flex; align-items: center; }
+.drv-pw-btn {
+  position: absolute;
+  right: 4px;
+  height: 40px;
+  min-width: 48px;
+  border: none;
+  background: transparent;
+  color: var(--drv-text-sec);
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+/* Buttons (48px minimum touch target) */
+.drv-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.drv-btn-primary {
+  background: var(--drv-green);
+  color: #FFFFFF;
+}
+.drv-btn-primary:hover { background: var(--drv-green-dark); }
+
+.drv-btn-secondary {
+  background: var(--drv-card);
+  color: var(--drv-text);
+  border-color: var(--drv-border);
+}
+
+.drv-btn-danger {
+  background: var(--drv-critical);
+  color: #FFFFFF;
+}
+
+.drv-btn-danger-outline {
+  background: var(--drv-card);
+  color: var(--drv-critical);
+  border-color: var(--drv-critical);
+}
+
+/* Priority Pills */
+.drv-prio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drv-prio-btn {
+  min-height: 48px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1.5px solid #E2E8F0;
+  background: var(--drv-card);
+  color: var(--drv-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.drv-prio-btn.selected-p1 {
+  border-color: #FCA5A5;
+  background: var(--drv-critical-soft);
+  color: var(--drv-critical);
+}
+
+.drv-prio-btn.selected-p2 {
+  border-color: #FCD34D;
+  background: var(--drv-warning-soft);
+  color: #B45309;
+}
+
+.drv-prio-btn.selected-p3 {
+  border-color: #6EE7B7;
+  background: var(--drv-green-soft);
+  color: var(--drv-green-dark);
+}
+
+/* Mission Type Cards */
+.drv-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.drv-type-card {
+  min-height: 112px;
+  padding: 14px 10px;
+  border-radius: 10px;
+  border: 1.5px solid #E2E8F0;
+  background: var(--drv-card);
+  color: var(--drv-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.drv-type-card.selected {
+  border-color: var(--drv-green);
+  background: var(--drv-green-soft);
+}
+
+.drv-type-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.drv-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #94A3B8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #FFFFFF;
+}
+
+.drv-radio.checked {
+  border-color: var(--drv-green);
+}
+
+.drv-radio.checked::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--drv-green);
+}
+
+/* 2-Column Internally Scrollable Hospital Grid */
+.drv-hosp-scroll {
+  max-height: 190px;
+  overflow-y: auto;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 8px;
+  background: #F8FAFC;
+  margin-top: 8px;
+}
+
+.drv-hosp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drv-hosp-card {
+  min-height: 58px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #E2E8F0;
+  background: var(--drv-card);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.drv-hosp-card.selected {
+  background: var(--drv-green-soft);
+  border-color: var(--drv-green);
+}
+
+.drv-hosp-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--drv-text);
+  line-height: 1.25;
+}
+
+.drv-hosp-meta {
+  font-size: 11px;
+  color: var(--drv-text-sec);
+  margin-top: 2px;
+}
+
+.drv-hosp-spec {
+  font-size: 10.5px;
+  color: #B45309;
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+/* Stage 2 Hospital List (full width rows) */
+.drv-hosp-list {
+  max-height: 230px;
+  overflow-y: auto;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  margin-top: 8px;
+  background: var(--drv-bg);
+}
+
+.drv-hosp-item {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px solid #E2E8F0;
+  background: var(--drv-card);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drv-hosp-item:last-child { border-bottom: none; }
+
+/* Mission Telemetry Grid */
+.drv-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drv-metric-box {
+  background: var(--drv-bg);
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.drv-metric-label { font-size: 11px; font-weight: 600; color: var(--drv-text-sec); }
+.drv-metric-val { font-size: 15px; font-weight: 700; color: var(--drv-text); margin-top: 2px; }
+
+.drv-map-wrap {
+  width: 100%;
+  height: 240px;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  overflow: hidden;
+  background: #E2E8F0;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+/* Turn-by-Turn Navigation Header (Green Banner) */
+.drv-nav-banner {
+  background: var(--drv-green);
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.drv-nav-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.drv-nav-main { font-size: 16px; font-weight: 800; line-height: 1.25; color: #FFFFFF; }
+.drv-nav-sub { font-size: 12.5px; color: #E6F5ED; font-weight: 600; margin-top: 2px; }
+.drv-nav-dest { font-size: 11.5px; color: #FFFFFF; opacity: 0.92; font-weight: 600; margin-top: 3px; }
+
+.drv-metric-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drv-nav-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.drv-ctrl-btn {
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--drv-border);
+  background: var(--drv-card);
+  color: var(--drv-text);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.drv-ctrl-btn.active {
+  background: var(--drv-green-soft);
+  border-color: var(--drv-green);
+  color: var(--drv-green-dark);
+}
+
+/* Modals — must sit above all Leaflet panes/controls (z-index 400..1000) */
+.drv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.drv-modal {
+  width: 100%;
+  max-width: 420px;
+  background: var(--drv-card);
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  overflow: hidden;
+}
+
+.drv-modal-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drv-modal-body {
+  padding: 16px;
+}
+
+/* Keep Leaflet panes strictly below modal backdrops (z-index: 9999) */
+.leaflet-container { z-index: 1 !important; }
+.leaflet-pane, .leaflet-top, .leaflet-bottom { z-index: 2 !important; }
+
+@media (max-width: 430px) {
+  .drv-shell { border-left: none; border-right: none; }
+  .drv-map-box { height: clamp(200px, 34dvh, 290px); }
+}
+
+@media (max-width: 360px) {
+  .drv-hosp-grid { grid-template-columns: 1fr; }
+  .drv-header { padding: 10px 12px; }
+  .drv-veh-reg { font-size: 13.5px; }
+  .drv-metric-grid { gap: 6px; }
+}

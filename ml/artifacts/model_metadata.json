@@ -1,0 +1,26 @@
+{
+  "model_version": "lgbm-queue-blr-v1.0.0",
+  "trained_at": "2026-12-05T17:15:27.024934+00:00",
+  "training_duration_sec": 1.074,
+  "random_seed": 42,
+  "split_methodology": "GroupShuffleSplit by simulation_run_id (70% train / 15% val / 15% test)",
+  "feature_columns": [
+    "stopped_vehicle_count",
+    "total_vehicle_count",
+    "car_count",
+    "motorcycle_count",
+    "bus_count",
+    "truck_count",
+    "heavy_vehicle_ratio",
+    "two_wheeler_ratio",
+    "usable_lanes",
+    "queue_density_per_lane",
+    "downstream_occupancy_pct",
+    "prev_cycle_discharge_vps"
+  ],
+  "target_column": "queue_clearance_sec",
+  "dataset_source": "SUMO 1.28.0 microscopic simulation (Bengaluru-calibrated multi-lane scenarios)",
+  "real_world_labels_available": false,
+  "conformal_margin_sec": 0.835,
+  "selected_model": "lightgbm"
+}

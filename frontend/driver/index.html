@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#00875A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Green Corridor — Ambulance Driver</title>
+  <link rel="manifest" href="/driver/manifest.webmanifest">
+  <link rel="icon" type="image/jpeg" href="/shared/assets/green_corridor_logo.jpg">
+  <link rel="apple-touch-icon" href="/shared/assets/green_corridor_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/assets/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/shared/styles/tokens.css?v=3.1.1">
+  <link rel="stylesheet" href="/shared/styles/common.css?v=3.1.1">
+  <link rel="stylesheet" href="/driver/driver.css?v=3.1.1">
+  <script src="/shared/assets/leaflet/leaflet.js"></script>
+</head>
+<body>
+  <div class="drv-shell">
+    <!-- Shared Header (hidden on login) -->
+    <header class="drv-header" id="drvHeader" style="display:none;">
+      <div class="drv-brand">
+        <img src="/shared/assets/green_corridor_logo.jpg" alt="Green Corridor Logo" class="drv-hdr-logo">
+        <div class="drv-brand-meta">
+          <div class="drv-veh-reg" id="hdrRegText">—</div>
+          <div class="drv-hdr-chips">
+            <span class="drv-chip ok" id="hdrConnChip">Connected</span>
+            <span class="drv-chip warn" id="hdrGpsChip">Checking GPS</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="drv-icon-btn" id="btnDriverSettings" aria-label="Settings"></button>
+    </header>
+
+    <!-- Screens -->
+    <main class="drv-main">
+      <section id="screen-login" class="drv-screen active"></section>
+      <section id="screen-home" class="drv-screen"></section>
+      <section id="screen-mission" class="drv-screen"></section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div class="drv-modal-backdrop" id="drvSettingsModal" role="dialog" aria-modal="true" aria-labelledby="drvSettingsTitle" style="display:none;">
+      <div class="drv-modal">
+        <div class="drv-modal-header">
+          <h2 id="drvSettingsTitle" style="font-size:16px;font-weight:700;">Driver &amp; GPS Settings</h2>
+          <button type="button" class="drv-icon-btn" id="btnCloseSettings" aria-label="Close settings"></button>
+        </div>
+        <div class="drv-modal-body" id="drvSettingsBody"></div>
+      </div>
+    </div>
+
+    <!-- Cancel Confirmation Modal -->
+    <div class="drv-modal-backdrop" id="drvCancelModal" role="dialog" aria-modal="true" aria-labelledby="drvCancelTitle" style="display:none;">
+      <div class="drv-modal">
+        <div class="drv-modal-header">
+          <h2 id="drvCancelTitle" style="font-size:16px;font-weight:700;color:var(--drv-critical);">Cancel Emergency?</h2>
+        </div>
+        <div class="drv-modal-body">
+          <p style="font-size:14px;color:var(--drv-text-sec);margin-bottom:16px;">
+            This will cancel the active emergency mission and remove its route from both applications.
+          </p>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="drv-btn drv-btn-secondary" id="btnKeepEmergency" style="flex:1;">Keep Active</button>
+            <button type="button" class="drv-btn drv-btn-danger" id="btnConfirmCancel" style="flex:1;">Confirm Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/driver/driver.js?v=3.1.1"></script>
+</body>
+</html>

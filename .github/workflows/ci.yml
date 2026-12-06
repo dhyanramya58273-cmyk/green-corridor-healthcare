@@ -1,0 +1,66 @@
+name: Green Corridor CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: test
+      SUPABASE_URL: ""
+      SUPABASE_ANON_KEY: ""
+      SUPABASE_SERVICE_ROLE_KEY: ""
+      GPS_DEVICE_SECRETS: '{"GPS-001":"ci-test-secret-001","GPS-002":"ci-test-secret-002"}'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Check for accidentally committed sensitive or restricted files
+        run: |
+          python -c "
+          import pathlib, sys
+          bad = []
+          for p in pathlib.Path('.').rglob('*'):
+              if '.git' in p.parts: continue
+              if p.name in ('.env', 'secrets.h') or p.suffix in ('.pem', '.key', '.p12', '.zip'):
+                  bad.append(str(p))
+              if 'gettyimages-' in p.name:
+                  bad.append(str(p))
+          if bad:
+              print('BLOCKED FILES DETECTED:', bad)
+              sys.exit(1)
+          print('Secret/restricted file check passed.')
+          "
+
+      - name: Check Python syntax
+        run: python -m compileall -q backend ml scripts tests run_server.py
+
+      - name: Check frontend JavaScript syntax
+        run: |
+          find frontend -name '*.js' -not -path '*/vendor/*' -print0 | xargs -0 -n1 node --check
+
+      - name: Run core automated pytest suite (mocked auth, no local media required)
+        run: |
+          python -m pytest tests/ -v -k "not test_real_yolo_detection_tracking_and_shared_multi_junction and not test_video_discovery_and_rbac"
