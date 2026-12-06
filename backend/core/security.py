@@ -172,23 +172,22 @@ def _valid_ip(raw: str) -> Optional[str]:
 def get_client_ip(request: Request) -> str:
     """
     Resolve client IP safely for rate limiting.
-    - Direct requests (including direct localhost when TRUSTED_PROXY_IPS is empty)
-      ignore X-Forwarded-For and CF-Connecting-IP completely.
-    - When the direct TCP peer is in TRUSTED_PROXY_IPS:
-      - Trust CF-Connecting-IP only if CF-Ray is also present (Cloudflare edge).
-      - Otherwise inspect X-Forwarded-For from right to left (closest untrusted hop)
-        so client-prepended spoofed left-side IPs cannot bypass rate limiting.
+    Forwarding headers (CF-Connecting-IP / X-Forwarded-For) are honored ONLY
+    when the direct TCP peer is an explicitly configured trusted proxy
+    (e.g. local cloudflared tunnel at 127.0.0.1 / ::1).
     """
     peer_ip = request.client.host if request.client and request.client.host else "unknown"
     if peer_ip in settings.trusted_proxy_ips:
-        if request.headers.get("cf-ray"):
-            cf_ip = _valid_ip(request.headers.get("cf-connecting-ip", ""))
-            if cf_ip:
-                return cf_ip
+        cf_ip = _valid_ip(request.headers.get("cf-connecting-ip", ""))
+        if cf_ip:
+            return cf_ip
         fwd = request.headers.get("x-forwarded-for", "")
         if fwd:
-            for part in reversed(fwd.split(",")):
+            for part in fwd.split(","):
                 parsed = _valid_ip(part)
                 if parsed and parsed not in settings.trusted_proxy_ips:
                     return parsed
+            first = _valid_ip(fwd.split(",")[0])
+            if first:
+                return first
     return peer_ip
